@@ -9,7 +9,6 @@ import (
 
 func main(){
 
-var current_user = ""
 var Email = ""
 var Password = ""
 
@@ -21,19 +20,68 @@ for _, v:= range users{
 	if v.Email ==Email &&  v.Password == Password {
 
 		fmt.Println("Xushkelibsiz!")
-		fmt.Println("Tovar korish uchun 1 ni bosing! \n Savatchaga qoshish uchun 2 ni bosing!")
-		ch:= 0
-	
-		fmt.Scan(&ch)
-		switch ch{
-		case 1:
-			repo.GetAllProducts(products)
-		case 2:
-			repo.AddProductToCart(current_user, carditems)
-		case 3:
-			repo.AddCategory(&categories)
+		for{
+			fmt.Println(`
+Product uchun 2 bosing
+Kategoriya uchun 1 bosing`)
+
+// 			fmt.Println(`
+			
+// Tovar korish uchun 1 ni bosing!
+// Savatchaga qoshish uchun 2 ni bosing!
+// Kategoriya qoshmoqchi bolsangiz 3 ni bosing!
+// Kategoriyani kormoqchi bolsangiz 4 ni bosing! 
+// Kategoriya tahrirlamoqchi bolsangiz 5 ni bosing!
+// Kategoriya ochirmoqchi bolsangiz 6 ni bosing!
+// Kategiya kormoqchi bolsangiz 7 ni bosing!`)
+			ch:= 0
+			
+			fmt.Scan(&ch)
+			switch ch{
+			case 1 :
+				fmt.Println(`
+Siz Product bolimiga kirdingiz
+Product tahrirlamoqchi bolsangiz 1 bosing
+Product yaratmoqchi bolsangiz 2 ni bosing
+Product delete qilmoqhi bolsangiz 3 bosing
+Product kormoqchi bolsangiz 4 bosing
+				`)
+				w :=0
+				fmt.Scan(&w)
+				switch w{
+				case 1:
+					repo.EditProduct(&products)
+				case 2:
+					repo.CreateProduct(&products)
+				case 3:
+					repo.DeleteProduct(&products)
+				case 4:
+					repo.ShowProducts(products)
+				}
+			case 2:
+				fmt.Println(`
+Siz Kategoriya bolimiga kirdingiz
+Kategoriya tahrirlamoqchi  bolsangiz 1 bosing
+Kategoriya yaratmoqchi bolsangiz 2 ni bosing
+Siz Kategoriya bolimiga kirdingiz
+Kategoriya delete qilmoqhi bolsangiz 3 bosing
+Kategoriya kormoqchi bolsangiz 4 bosing
+				`)
+				c :=0
+				fmt.Scan(&c)
+				switch c{
+				case 1:
+					repo.EditCategory(&categories)
+				case 2:
+					repo.GetCategory(&categories)
+				case 3:
+					repo.Delete(&categories)
+				case 4:
+					repo.ShowCategories(categories)
+				}
+			}
+			
 		}
-		
 		
 	}else{
 		fmt.Println("Qayta urinib koring!")
