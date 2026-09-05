@@ -7,34 +7,39 @@ import (
 	"math/rand"
 )
 
-type Product interface {
-	Create(product models.Product)
-	Edit(product models.Product)
-	Delete(ID string)
-	GetProductByID(product models.Product)
-	GetAllProducts(productsc[]models.Product)
+type ProductI interface {
+	Create()
+	Edit()
+	Delete()
+	ShowProducts()
 }
-func GetAllProducts(products[]models.Product){
-	for _,v := range products{
+type Product struct{
+	Products *[]models.Product
+}
+func ProductRepo(products *[]models.Product)*Product{
+	return &Product{Products: products}
+}
+func (p* Product)GetAllProducts(){
+	for _,v := range *p.Products{
 		fmt.Println("ID: ",v.ID, "\n Nomi:",v.Name, "\n Tarifi:", v.Desc, "\n Narxi:", v.Price)
 
 	}
 }
-func CreateProduct(products *[]models.Product){
+func(p* Product)CreateProduct(){
 	product:= ""
 	fmt.Println("Yaratmoqchi bolgan maxsulot nomini kiriting")
 	fmt.Scan(&product)
-	*(products) = append(*(products), models.Product{ID: strconv.Itoa(rand.Int()), Name: product, Picture: product, Desc: product, Price: 6})
+	*(p.Products) = append(*(p.Products), models.Product{ID: strconv.Itoa(rand.Int()), Name: product, Picture: product, Desc: product, Price: 6})
 
 }
-func EditProduct(products *[]models.Product){
+func (p* Product)EditProduct(){
 	id := ""
 	newName := ""
 	newPicture := ""
 
 	fmt.Println("Qaysi productni ozgartirmoqchisiz id kiriting")
 	fmt.Scan(&id)
-	for _, products := range *products{
+	for _, products := range *p.Products{
 		if products.ID == id{
 			fmt.Println("Yangi nom")
 			fmt.Scan(&newName)
@@ -46,14 +51,14 @@ func EditProduct(products *[]models.Product){
 	}
 
 }
-func DeleteProduct(products *[]models.Product){
+func (p* Product)DeleteProduct(){
 	delete := false 
 	cartId := ""
 	fmt.Println("Ochirmoqchi bolga maxsulot id sini kiriting:")
 	fmt.Scan(&cartId)
-	for i,v := range *products{
+	for i,v := range *p.Products{
 		if v.ID == cartId{
-				*products = append((*products)[:i], (*products)[i+1:]...)
+				*p.Products = append((*p.Products)[:i], (*p.Products)[i+1:]...)
 				delete = true
 		}
 	}
@@ -61,8 +66,8 @@ func DeleteProduct(products *[]models.Product){
 		fmt.Println("Unday ID topilmadi")
 	}
 }
-func ShowProducts(products []models.Product){
-	for _,v :=range products{
+func (p* Product)ShowProducts(){
+	for _,v :=range * p.Products{
 		fmt.Println("ID:", v.ID,"Nomi:", v.Name,"Tarifi:", v.Desc, "Narxi", v.Price, "Rasmi:", v.Picture)
 	}
 }

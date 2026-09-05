@@ -11,6 +11,8 @@ func main(){
 
 var Email = ""
 var Password = ""
+var category repo.CategoryI = repo.CategoryRepo(&categories )
+var product repo.ProductI = repo.ProductRepo(&products)
 
 fmt.Println("Email kiriting:")
 fmt.Scan(&Email)
@@ -22,8 +24,8 @@ for _, v:= range users{
 		fmt.Println("Xushkelibsiz!")
 		for{
 			fmt.Println(`
-Product uchun 2 bosing
-Kategoriya uchun 1 bosing`)
+Product uchun 1 bosing
+Kategoriya uchun 2 bosing`)
 
 // 			fmt.Println(`
 			
@@ -50,13 +52,13 @@ Product kormoqchi bolsangiz 4 bosing
 				fmt.Scan(&w)
 				switch w{
 				case 1:
-					repo.EditProduct(&products)
+					product.Edit()
 				case 2:
-					repo.CreateProduct(&products)
+					product.Create()
 				case 3:
-					repo.DeleteProduct(&products)
+					product.Delete()
 				case 4:
-					repo.ShowProducts(products)
+					product.ShowProducts()
 				}
 			case 2:
 				fmt.Println(`
@@ -71,13 +73,13 @@ Kategoriya kormoqchi bolsangiz 4 bosing
 				fmt.Scan(&c)
 				switch c{
 				case 1:
-					repo.EditCategory(&categories)
+					category.EditCategory()
 				case 2:
-					repo.GetCategory(&categories)
+					category.GetCategory()
 				case 3:
-					repo.Delete(&categories)
+					category.Delete()
 				case 4:
-					repo.ShowCategories(categories)
+					category.ShowCategories()
 				}
 			}
 			
