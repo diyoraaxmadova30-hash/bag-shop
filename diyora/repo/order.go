@@ -1,4 +1,5 @@
 package repo
+<<<<<<< HEAD
 
 import "shop/models"
 
@@ -13,3 +14,5 @@ func CreateOrder(UserID string, orders  *[]models.CartItems){
 	
 }
 
+=======
+>>>>>>> 12bcd02607daa8d167ab866a7e7f227323b7ca64

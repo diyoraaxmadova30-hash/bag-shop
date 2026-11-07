@@ -1,4 +1,5 @@
 package repo
+<<<<<<< HEAD
 
 import (
 	"fmt"
@@ -27,3 +28,5 @@ func AddProductToCart(UserID string, cartitems []models.CartItems){
     cartitems = append(cartitems, models.CartItems{ID: "1458", UserID: UserID, ProductID: product})
 }
 	
+=======
+>>>>>>> 12bcd02607daa8d167ab866a7e7f227323b7ca64

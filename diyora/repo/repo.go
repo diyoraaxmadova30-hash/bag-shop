@@ -1,10 +1,4 @@
 package repo
 
-type User interface {
-	Login(username string, pass string)
-	Registr(email string, phonenumber string, login string, pass string)
-}
-
-func Login() {
-
-}
+// Bu fayl eski CLI repo — endi handlers/ ishlatiladi.
+// Saqlab qolindi (backward compatibility uchun).

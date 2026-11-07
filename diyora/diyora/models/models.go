@@ -40,7 +40,7 @@ type Category struct {
 	Picture    string
 	// CreatedAt  time.Time
 	// UpdatedAt  time.Time
-	CategoryID string
+	
 }
 type Sale struct {
 	ID        string

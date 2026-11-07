@@ -3,66 +3,68 @@ package models
 import "time"
 
 type User struct {
-	ID    string
-	Name  string
-	Email string
-	Password string
+	ID       int    `json:"id"`
+	Name     string `json:"name"`
+	Email    string `json:"email"`
+	Password string `json:"password,omitempty"`
 }
 
 type Product struct {
-	ID      string
-	Name    string
-	Desc    string
-	Price   int
-	Picture string
+	ID          int    `json:"id"`
+	Name        string `json:"name"`
+	Description string `json:"description"`
+	Price       int    `json:"price"`
+	Picture     string `json:"picture"`
+	CategoryID  int    `json:"category_id"`
 }
 
-type Like struct {
-	ID      string
-	Product string
-	UserID  string
-}
-
-type Chat struct {
-	ID   string
-	Name string
-	//..
-
-}
-type Message struct {
-	ID      string
-	Content string
-	ChatId  string 
-}
 type Category struct {
-	ID         string
-	Name       string
-	Picture    string
-	// CreatedAt  time.Time
-	// UpdatedAt  time.Time
-	
+	ID      int    `json:"id"`
+	Name    string `json:"name"`
+	Picture string `json:"picture"`
 }
-type Sale struct {
-	ID        string
-	OrderID   string
-	ProductID string
-	UserId    string
+
+type Cart struct {
+	ID     int `json:"id"`
+	UserID int `json:"user_id"`
 }
+
+type CartItem struct {
+	ID        int     `json:"id"`
+	CartID    int     `json:"cart_id"`
+	ProductID int     `json:"product_id"`
+	Amount    int     `json:"amount"`
+	Product   Product `json:"product,omitempty"`
+}
+
 type Order struct {
-	ID        string
-	CreatedAt time.Time
-	DeletedAt time.Time
-	UpdatedAt time.Time
+	ID        int        `json:"id"`
+	UserID    int        `json:"user_id"`
+	Status    string     `json:"status"`
+	CreatedAt time.Time  `json:"created_at"`
+	UpdatedAt time.Time  `json:"updated_at"`
+	Items     []CartItem `json:"items,omitempty"`
+	Total     int        `json:"total,omitempty"`
 }
-// type Cart struct {
-// 	ID        string
-// 	UserID    string
-// 	// CreatedAt time.Time
-// 	// UpdatedAt time.Time
-// 	// DeletedAt time.Time
-// }
-type CartItems struct {
-	ID string
-	UserID string
-	ProductID string
-} 
+
+type LoginRequest struct {
+	Email    string `json:"email"`
+	Password string `json:"password"`
+}
+
+type RegisterRequest struct {
+	Name     string `json:"name"`
+	Email    string `json:"email"`
+	Password string `json:"password"`
+}
+
+type AuthResponse struct {
+	Token string `json:"token"`
+	User  User   `json:"user"`
+}
+
+type Response struct {
+	Success bool        `json:"success"`
+	Data    interface{} `json:"data,omitempty"`
+	Error   string      `json:"error,omitempty"`
+}
