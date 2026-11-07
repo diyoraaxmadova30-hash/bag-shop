@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diyora Bags — Premium Sumkalar Do'koni</title>
+  <meta name="description" content="Diyora Bags — O'zbekistondagi eng chiroyli va sifatli sumkalar do'koni. Premium charm, zanjir va klassik sumkalarni online xarid qiling." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">✦ Diyora</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" id="nav-logo-link">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Diyora<span class="logo-accent">Bags</span></span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#" class="nav-link active" data-page="home" id="nav-home">Bosh sahifa</a>
+        <a href="#" class="nav-link" data-page="categories" id="nav-categories">Kategoriyalar</a>
+        <a href="#" class="nav-link" data-page="products" id="nav-products">Mahsulotlar</a>
+        <a href="#" class="nav-link" data-page="orders" id="nav-orders">Buyurtmalarim</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-icon cart-btn" id="cart-btn" aria-label="Savatcha">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+        <button class="btn-auth" id="auth-btn">Kirish</button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGES WRAPPER -->
+  <main id="app">
+
+    <!-- ===== HOME PAGE ===== -->
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-bg">
+          <div class="hero-orb hero-orb-1"></div>
+          <div class="hero-orb hero-orb-2"></div>
+          <div class="hero-orb hero-orb-3"></div>
+        </div>
+        <div class="hero-content">
+          <div class="hero-badge">✦ 2024 Kolleksiyasi</div>
+          <h1 class="hero-title">
+            Har Lahza Uchun<br/>
+            <em>Mukammal Sumka</em>
+          </h1>
+          <p class="hero-subtitle">Premium sifat, zamonaviy dizayn va cheksiz nafosatni kashf eting. Diyora Bags bilan har kuni yangi imkoniyat.</p>
+          <div class="hero-actions">
+            <button class="btn-primary" id="hero-shop-btn">Xarid qilish</button>
+            <button class="btn-secondary" id="hero-cat-btn">Kategoriyalarni ko'rish</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><span class="stat-num" id="stat-products">0</span><span class="stat-label">Mahsulot</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><span class="stat-num" id="stat-categories">0</span><span class="stat-label">Kategoriya</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Mijoz</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card-float hero-card-1">
+            <div class="float-card glass">
+              <span class="float-icon">🏆</span>
+              <div>
+                <div class="float-title">Premium Sifat</div>
+                <div class="float-sub">Haqiqiy charm</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-card-float hero-card-2">
+            <div class="float-card glass">
+              <span class="float-icon">🚀</span>
+              <div>
+                <div class="float-title">Tez Yetkazib berish</div>
+                <div class="float-sub">24 soat ichida</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-img-wrap">
+            <div class="hero-img-circle">
+              <div class="hero-img-inner">
+                <span class="hero-emoji">👜</span>
+              </div>
+            </div>
+            <div class="hero-ring hero-ring-1"></div>
+            <div class="hero-ring hero-ring-2"></div>
+            <div class="hero-ring hero-ring-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Categories -->
+      <section class="section" id="home-categories-section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-badge">Kategoriyalar</div>
+            <h2 class="section-title">Sizga mos <em>kolleksiya</em> toping</h2>
+          </div>
+          <div class="categories-grid" id="home-categories-grid">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Products -->
+      <section class="section section-dark">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-badge">Mashhur mahsulotlar</div>
+            <h2 class="section-title">Eng ko'p sotib olingan <em>sumkalar</em></h2>
+          </div>
+          <div class="products-grid" id="home-products-grid">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+          <div class="section-cta">
+            <button class="btn-primary" id="view-all-btn">Barcha mahsulotlarni ko'rish</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="section features-section">
+        <div class="container">
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">🛡️</div>
+              <h3>Kafolatlangan sifat</h3>
+              <p>Har bir sumka yuqori sifat nazoratidan o'tkaziladi</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🚚</div>
+              <h3>Bepul yetkazib berish</h3>
+              <p>500,000 so'mdan yuqori xaridlarda bepul delivery</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">↩️</div>
+              <h3>30 kun qaytarish</h3>
+              <p>Mahsulot yoqmasa, hech qanday savolsiz qaytaring</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">💎</div>
+              <h3>Eksklyuziv dizayn</h3>
+              <p>Faqat bizda mavjud noyob va limitli kolleksiyalar</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===== CATEGORIES PAGE ===== -->
+    <section class="page" id="page-categories">
+      <div class="page-hero">
+        <div class="container">
+          <div class="page-hero-content">
+            <div class="section-badge">Barcha kategoriyalar</div>
+            <h1 class="page-title">Kategoriyalar</h1>
+            <p class="page-subtitle">O'zingizga mos sumka kategoriyasini tanlang</p>
+          </div>
+        </div>
+      </div>
+      <div class="container section">
+        <div class="toolbar">
+          <input type="search" class="search-input" id="category-search" placeholder="Kategoriya qidirish..." />
+          <button class="btn-primary btn-sm" id="add-category-btn">+ Kategoriya qo'shish</button>
+        </div>
+        <div class="categories-grid large" id="all-categories-grid">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRODUCTS PAGE ===== -->
+    <section class="page" id="page-products">
+      <div class="page-hero">
+        <div class="container">
+          <div class="page-hero-content">
+            <div class="section-badge">Barcha mahsulotlar</div>
+            <h1 class="page-title">Mahsulotlar</h1>
+            <p class="page-subtitle">Eng yangi va trendy sumkalar kolleksiyasi</p>
+          </div>
+        </div>
+      </div>
+      <div class="container section">
+        <div class="toolbar">
+          <input type="search" class="search-input" id="product-search" placeholder="Mahsulot qidirish..." />
+          <select class="select-input" id="category-filter">
+            <option value="">Barcha kategoriyalar</option>
+          </select>
+          <select class="select-input" id="sort-filter">
+            <option value="default">Saralash</option>
+            <option value="price-asc">Narx: Pastdan yuqoriga</option>
+            <option value="price-desc">Narx: Yuqoridan pastga</option>
+            <option value="name">Nomi bo'yicha</option>
+          </select>
+          <button class="btn-primary btn-sm" id="add-product-btn">+ Mahsulot qo'shish</button>
+        </div>
+        <div class="products-grid" id="all-products-grid">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+        <div class="empty-state hidden" id="products-empty">
+          <div class="empty-icon">📦</div>
+          <h3>Mahsulotlar topilmadi</h3>
+          <p>Qidiruv shartlarini o'zgartiring yoki yangi mahsulot qo'shing</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ORDERS PAGE ===== -->
+    <section class="page" id="page-orders">
+      <div class="page-hero">
+        <div class="container">
+          <div class="page-hero-content">
+            <div class="section-badge">Buyurtmalar</div>
+            <h1 class="page-title">Buyurtmalarim</h1>
+            <p class="page-subtitle">Barcha buyurtmalaringizni kuzating</p>
+          </div>
+        </div>
+      </div>
+      <div class="container section" id="orders-container">
+        <div class="orders-login-prompt hidden" id="orders-login-prompt">
+          <div class="empty-icon">🔐</div>
+          <h3>Kirish talab etiladi</h3>
+          <p>Buyurtmalarni ko'rish uchun tizimga kiring</p>
+          <button class="btn-primary" id="orders-login-btn">Kirish</button>
+        </div>
+        <div class="orders-list" id="orders-list">
+          <div class="skeleton-card tall"></div>
+          <div class="skeleton-card tall"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== CART DRAWER ===== -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <h2 class="drawer-title">🛒 Savatcha</h2>
+      <button class="btn-icon" id="close-cart">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty" id="cart-empty">
+        <div class="empty-icon">🛍️</div>
+        <p>Savat bo'sh</p>
+        <button class="btn-primary btn-sm" id="cart-shop-btn">Xarid qilish</button>
+      </div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none;">
+      <div class="cart-total">
+        <span>Jami:</span>
+        <span class="cart-total-price" id="cart-total-price">0 so'm</span>
+      </div>
+      <button class="btn-primary full-width" id="checkout-btn">Buyurtma berish</button>
+    </div>
+  </aside>
+
+  <!-- ===== AUTH MODAL ===== -->
+  <div class="modal-overlay" id="auth-modal-overlay">
+    <div class="modal glass" id="auth-modal">
+      <button class="modal-close" id="auth-modal-close">✕</button>
+      <div class="modal-tabs">
+        <button class="modal-tab active" id="tab-login" data-tab="login">Kirish</button>
+        <button class="modal-tab" id="tab-register" data-tab="register">Ro'yxatdan o'tish</button>
+      </div>
+
+      <!-- Login Form -->
+      <form class="auth-form" id="login-form">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" placeholder="email@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Parol</label>
+          <div class="input-wrap">
+            <input type="password" id="login-password" placeholder="••••••••" required />
+            <button type="button" class="toggle-pass" data-target="login-password">👁</button>
+          </div>
+        </div>
+        <div class="form-error hidden" id="login-error">Email yoki parol noto'g'ri!</div>
+        <button type="submit" class="btn-primary full-width" id="login-submit">Kirish</button>
+      </form>
+
+      <!-- Register Form -->
+      <form class="auth-form hidden" id="register-form">
+        <div class="form-group">
+          <label for="reg-name">Ism</label>
+          <input type="text" id="reg-name" placeholder="Ismingiz" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" placeholder="email@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Parol</label>
+          <div class="input-wrap">
+            <input type="password" id="reg-password" placeholder="••••••••" required minlength="6" />
+            <button type="button" class="toggle-pass" data-target="reg-password">👁</button>
+          </div>
+        </div>
+        <div class="form-error hidden" id="reg-error"></div>
+        <div class="form-success hidden" id="reg-success">Muvaffaqiyatli ro'yxatdan o'tdingiz!</div>
+        <button type="submit" class="btn-primary full-width" id="reg-submit">Ro'yxatdan o'tish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== PRODUCT MODAL ===== -->
+  <div class="modal-overlay" id="product-modal-overlay">
+    <div class="modal glass large" id="product-modal">
+      <button class="modal-close" id="product-modal-close">✕</button>
+      <h2 class="modal-title" id="product-modal-title">Mahsulot qo'shish</h2>
+      <form class="auth-form" id="product-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="p-name">Nomi</label>
+            <input type="text" id="p-name" placeholder="Sumka nomi" required />
+          </div>
+          <div class="form-group">
+            <label for="p-price">Narxi (so'm)</label>
+            <input type="number" id="p-price" placeholder="150000" required min="0" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="p-desc">Tavsif</label>
+          <textarea id="p-desc" placeholder="Mahsulot haqida ma'lumot..." rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="p-picture">Rasm URL</label>
+          <input type="url" id="p-picture" placeholder="https://..." />
+        </div>
+        <div class="form-group">
+          <label for="p-category">Kategoriya</label>
+          <select id="p-category">
+            <option value="">Kategoriyani tanlang</option>
+          </select>
+        </div>
+        <input type="hidden" id="p-id" />
+        <button type="submit" class="btn-primary full-width" id="product-form-submit">Saqlash</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== CATEGORY MODAL ===== -->
+  <div class="modal-overlay" id="category-modal-overlay">
+    <div class="modal glass" id="category-modal">
+      <button class="modal-close" id="category-modal-close">✕</button>
+      <h2 class="modal-title" id="category-modal-title">Kategoriya qo'shish</h2>
+      <form class="auth-form" id="category-form">
+        <div class="form-group">
+          <label for="c-name">Nomi</label>
+          <input type="text" id="c-name" placeholder="Kategoriya nomi" required />
+        </div>
+        <div class="form-group">
+          <label for="c-picture">Rasm URL</label>
+          <input type="url" id="c-picture" placeholder="https://..." />
+        </div>
+        <input type="hidden" id="c-id" />
+        <button type="submit" class="btn-primary full-width" id="category-form-submit">Saqlash</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== PRODUCT DETAIL MODAL ===== -->
+  <div class="modal-overlay" id="detail-modal-overlay">
+    <div class="modal glass large" id="detail-modal">
+      <button class="modal-close" id="detail-modal-close">✕</button>
+      <div class="detail-content" id="detail-content"></div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ===== CONFIRM DIALOG ===== -->
+  <div class="modal-overlay" id="confirm-overlay">
+    <div class="modal glass sm" id="confirm-modal">
+      <div class="confirm-icon">⚠️</div>
+      <h3 id="confirm-title">Ishonchingiz komilmi?</h3>
+      <p id="confirm-msg">Bu amalni bekor qilib bo'lmaydi.</p>
+      <div class="confirm-actions">
+        <button class="btn-secondary" id="confirm-cancel">Bekor qilish</button>
+        <button class="btn-danger" id="confirm-ok">O'chirish</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
