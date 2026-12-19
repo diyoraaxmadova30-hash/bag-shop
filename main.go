@@ -14,7 +14,7 @@ import (
 
 func main() {
 	// DB ulanish
-	connStr := getEnv("DATABASE_URL", "postgres://postgres:postgres@localhost/postgresql?sslmode=disable")
+	connStr := getEnv("DATABASE_URL", "postgres://postgres:postgres@localhost/postgres?sslmode=disable")
 	db, err := sql.Open("postgres", connStr)
 	if err != nil {
 		log.Fatal("DB ochilmadi:", err)

@@ -35,6 +35,7 @@ type CartItem struct {
 	ProductID int     `json:"product_id"`
 	Amount    int     `json:"amount"`
 	Product   Product `json:"product,omitempty"`
+	User_id string      `json:"user_id"`
 }
 
 type Order struct {

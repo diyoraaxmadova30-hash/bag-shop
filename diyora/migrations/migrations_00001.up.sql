@@ -10,7 +10,8 @@ CREATE TABLE products (
     name VARCHAR(100) NOT NULL,
     description VARCHAR(200) NOT NULL,
     price INT,
-    picture VARCHAR(100)
+    picture VARCHAR(100),
+    category_id INT REFERENCES category(id)
     )
 
 CREATE TABLE likes (

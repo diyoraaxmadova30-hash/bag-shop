@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+	"math/rand"
 	"net/http"
 	"shop/models"
 	"strconv"
@@ -189,6 +190,7 @@ var demoNextUserID = 1
 // ══════════════════════════════════════
 
 func (h *Handler) Products(w http.ResponseWriter, r *http.Request) {
+	fmt.Println("requst")
 	switch r.Method {
 	case http.MethodGet:
 		h.getProducts(w, r)
@@ -402,6 +404,7 @@ func (h *Handler) getCategories(w http.ResponseWriter, r *http.Request) {
 	if cats == nil {
 		cats = []models.Category{}
 	}
+	fmt.Println(cats)
 	ok(w, cats)
 }
 
@@ -589,8 +592,65 @@ func (h *Handler) Cart(w http.ResponseWriter, r *http.Request) {
 		ok(w, []models.CartItem{})
 	case http.MethodPost:
 		var item models.CartItem
-		json.NewDecoder(r.Body).Decode(&item)
-		item.ID = int(time.Now().UnixNano() % 100000)
+		if err := json.NewDecoder(r.Body).Decode(&item); err != nil {
+			fail(w, http.StatusBadRequest, "JSON xato: "+err.Error())
+			return
+		}
+		if item.User_id == "" {
+			fail(w, http.StatusBadRequest, "user_id majburiy")
+			return
+		}
+		if item.ProductID <= 0 {
+			fail(w, http.StatusBadRequest, "product_id majburiy")
+			return
+		}
+		if item.Amount <= 0 {
+			item.Amount = 1
+		}
+
+		if h.demo {
+			item.ID = int(time.Now().UnixNano() % 100000)
+			created(w, item)
+			return
+		}
+
+		tx, err := h.db.Begin()
+		if err != nil {
+			fail(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+		defer tx.Rollback()
+
+		var cartID string
+		err = tx.QueryRow("SELECT id FROM cart WHERE userid = $1 LIMIT 1", item.User_id).Scan(&cartID)
+		if err == sql.ErrNoRows {
+			cartID = strconv.Itoa(rand.Int())
+			if _, err = tx.Exec("INSERT INTO cart(id, userid) VALUES($1, $2)", cartID, item.User_id); err != nil {
+				fail(w, http.StatusInternalServerError, err.Error())
+				return
+			}
+		} else if err != nil {
+			fail(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+
+		err = tx.QueryRow(
+			"INSERT INTO cartitems(cartid, productid, amount) VALUES($1, $2, $3) RETURNING id",
+			cartID, strconv.Itoa(item.ProductID), item.Amount,
+		).Scan(&item.ID)
+		if err != nil {
+			fail(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+
+		if err := tx.Commit(); err != nil {
+			fail(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+
+		if cid, err := strconv.Atoi(cartID); err == nil {
+			item.CartID = cid
+		}
 		created(w, item)
 	default:
 		fail(w, 405, "Method not allowed")
