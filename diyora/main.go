@@ -34,6 +34,8 @@ func main() {
 
 	// ── API routes ──────────────────────────────────────────
 	h := handlers.New(db)
+	//Likes
+	mux.HandleFunc("/api/likes", )
 
 	// Products
 	mux.HandleFunc("/api/products", h.Products)
@@ -60,6 +62,7 @@ func main() {
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(map[string]string{"status": "ok", "app": "Diyora Bags"})
 	})
+	
 
 	// ── Static frontend ──────────────────────────────────────
 	fs := http.FileServer(http.Dir("./frontend"))
