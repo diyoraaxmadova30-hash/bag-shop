@@ -104,6 +104,22 @@ func RunMigrations(db *sql.DB) error {
 			amount INT DEFAULT 1,
 			price INT DEFAULT 0
 		)`,
+		`CREATE TABLE IF NOT EXISTS likes (
+			id SERIAL PRIMARY KEY,
+			product_id INT NOT NULL,
+			user_id INT NOT NULL
+		)`,
+		`CREATE TABLE IF NOT EXISTS message (
+			id SERIAL PRIMARY KEY,
+			content VARCHAR(500) NOT NULL,
+			chat_id VARCHAR(100) NOT NULL
+		)`,
+		`CREATE TABLE IF NOT EXISTS sale (
+			id SERIAL PRIMARY KEY,
+			order_id INT NOT NULL,
+			product_id INT NOT NULL,
+			user_id INT NOT NULL
+		)`,
 	}
 
 	for _, q := range queries {
@@ -486,7 +502,6 @@ func (h *Handler) deleteCategory(w http.ResponseWriter, r *http.Request, id int)
 	}
 	ok(w, map[string]string{"message": "Kategoriya o'chirildi"})
 }
-
 // ══════════════════════════════════════
 // AUTH
 // ══════════════════════════════════════
@@ -683,13 +698,23 @@ func (h *Handler) Orders(w http.ResponseWriter, r *http.Request) {
 		ok(w, demoOrders)
 	case http.MethodPost:
 		var order models.Order
+		var db *sql.DB
 		json.NewDecoder(r.Body).Decode(&order)
 		order.ID = demoNextOrderID
 		demoNextOrderID++
 		order.Status = "pending"
 		order.CreatedAt = time.Now()
 		order.UpdatedAt = time.Now()
-		demoOrders = append(demoOrders, order)
+
+		err := db.QueryRow(
+			"INSERT INTO cartitems(id, userid, status) VALUES($1, $2, $3) RETURNING id",
+			order.ID, order.UserID, order.Status,
+		).Scan(&order.ID)
+		if err != nil{
+			fail(w, 500, err.Error())
+			return
+		}
+
 		created(w, order)
 	default:
 		fail(w, 405, "Method not allowed")

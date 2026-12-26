@@ -34,6 +34,27 @@ func main() {
 
 	// ── API routes ──────────────────────────────────────────
 	h := handlers.New(db)
+	// Likes
+	mux.HandleFunc("/api/likes", h.Likes)
+	mux.HandleFunc("/api/likes/", h.LikeByID)
+
+	// Messages
+	mux.HandleFunc("/api/messages", h.Messages)
+	mux.HandleFunc("/api/messages/", h.MessageByID)
+
+	// OrderItems
+	mux.HandleFunc("/api/orderitems", h.OrderItems)
+	mux.HandleFunc("/api/orderitems/", h.OrderItemByID)
+
+	// Sales
+	mux.HandleFunc("/api/sales", h.Sales)
+	mux.HandleFunc("/api/sales/", h.SaleByID)
+
+	// Users
+	mux.HandleFunc("/api/users", h.Users)
+	mux.HandleFunc("/api/users/", h.UserByID)
+	
+	
 
 	// Products
 	mux.HandleFunc("/api/products", h.Products)

@@ -69,3 +69,30 @@ type Response struct {
 	Data    interface{} `json:"data,omitempty"`
 	Error   string      `json:"error,omitempty"`
 }
+
+type Like struct {
+	ID        int `json:"id"`
+	ProductID int `json:"product_id"`
+	UserID    int `json:"user_id"`
+}
+
+type Message struct {
+	ID      int    `json:"id"`
+	Content string `json:"content"`
+	ChatID  string `json:"chat_id"`
+}
+
+type OrderItem struct {
+	ID        int `json:"id"`
+	OrderID   int `json:"order_id"`
+	ProductID int `json:"product_id"`
+	Amount    int `json:"amount"`
+	Price     int `json:"price"`
+}
+
+type Sale struct {
+	ID        int `json:"id"`
+	OrderID   int `json:"order_id"`
+	ProductID int `json:"product_id"`
+	UserID    int `json:"user_id"`
+}

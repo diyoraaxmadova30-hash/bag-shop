@@ -15,8 +15,8 @@ CREATE TABLE products (
 
 CREATE TABLE likes (
     id SERIAL PRIMARY KEY,
-    product VARCHAR(100) NOT NULL,
-    userid VARCHAR(100) NOT NULL
+    product_id INT NOT NULL,
+    user_id INT NOT NULL
 )
 
 CREATE TABLE message (
@@ -63,7 +63,10 @@ CREATE TABLE cartitems(
 
 CREATE TABLE orderitems (
     id SERIAL PRIMARY KEY,
-    userid VARCHAR(100) NOT NULL,
+    orderid VARCHAR(100) NOT NULL,
+    product VARCHAR(100) NOT NULL,
+    amount INTEGER,
+    price INTEGER,
     createdat TIMESTAMP,
     deletedat TIMESTAMP,
     updatedat TIMESTAMP
